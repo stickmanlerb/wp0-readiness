@@ -1,0 +1,47 @@
+{
+  "case_id": "c07_freshness_boundary",
+  "synthetic": true,
+  "description": "Evidence exactly at its maximum age is still current (age <= max_age).",
+  "maps_to": [
+    "T03 boundary"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:25:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T06:30:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "ready",
+    "checks": {
+      "atem_reachable": {
+        "status": "passed",
+        "reason_codes_include": []
+      },
+      "sunday_start_state_confirmed": {
+        "status": "passed",
+        "reason_codes_include": []
+      }
+    }
+  }
+}

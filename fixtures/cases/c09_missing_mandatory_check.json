@@ -1,0 +1,46 @@
+{
+  "case_id": "c09_missing_mandatory_check",
+  "synthetic": true,
+  "description": "The service accidentally omits the start-state check. Configuration is incomplete; the remaining passed check does not make it ready.",
+  "maps_to": [
+    "T09"
+  ],
+  "service_id": "svc-synthetic-misconfigured",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-misconfigured",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-misconfigured",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "config_incomplete",
+    "overall_reason_codes_include": [
+      "missing_mandatory_check"
+    ],
+    "checks": {
+      "atem_reachable": {
+        "status": "passed",
+        "reason_codes_include": []
+      }
+    }
+  }
+}

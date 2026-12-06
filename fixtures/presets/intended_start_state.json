@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "notice": "Invented intended start state for the synthetic preset format. Not a real mixer configuration.",
+  "intended": {
+    "video_mode": "1080p50",
+    "program": "SRC_BLACK",
+    "preview": "SRC_PRESENTATION",
+    "upstream_keys_on": "none",
+    "downstream_keys_on": "none",
+    "fade_to_black": "off",
+    "transition": "mix"
+  }
+}

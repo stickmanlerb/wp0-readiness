@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "notice": "All identifiers are invented for WP-0. None refers to a real church device, person, address or export.",
+  "rule_version": "wp0-rules-1",
+  "devices": {
+    "synthetic-atem-a": { "kind": "video_switcher", "label": "Synthetic switcher A (the check target)" },
+    "synthetic-atem-b": { "kind": "video_switcher", "label": "Synthetic switcher B (a different device)" }
+  },
+  "observers": {
+    "synthetic-observer-1": { "kind": "workstation", "label": "Synthetic control workstation 1" },
+    "synthetic-observer-2": { "kind": "workstation", "label": "Synthetic workstation 2" },
+    "synthetic-operator-1": { "kind": "person", "label": "Synthetic operator 1" },
+    "synthetic-operator-2": { "kind": "person", "label": "Synthetic operator 2" }
+  },
+  "checks": {
+    "atem_reachable": {
+      "claim_id": "device_reachable_from_observer",
+      "description": "Switcher A responded to a reachability observation made from synthetic-observer-1. Says nothing about video, configuration or start state.",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "evidence_kind": "automatic",
+      "max_age_seconds": 300,
+      "positive_message": "Switcher A responded to synthetic-observer-1. This covers reachability from this observer only.",
+      "negative_message": "Switcher A did not respond to synthetic-observer-1. This shows it is not reachable from this observer; it does not prove the device has failed."
+    },
+    "sunday_start_state_confirmed": {
+      "claim_id": "sunday_start_state_confirmed",
+      "description": "A person confirmed, for this service, that switcher A shows the intended Sunday start state.",
+      "device_id": "synthetic-atem-a",
+      "observer_id": null,
+      "evidence_kind": "manual",
+      "max_age_seconds": 10800,
+      "positive_message": "An operator confirmed the Sunday start state for this service.",
+      "negative_message": "An operator reported that the start state does not match the intended Sunday start."
+    }
+  },
+  "service_templates": {
+    "sunday": { "mandatory_checks": ["atem_reachable", "sunday_start_state_confirmed"] }
+  },
+  "services": {
+    "svc-synthetic-2099-01-04": { "template": "sunday", "required_checks": ["atem_reachable", "sunday_start_state_confirmed"] },
+    "svc-synthetic-2099-01-11": { "template": "sunday", "required_checks": ["atem_reachable", "sunday_start_state_confirmed"] },
+    "svc-synthetic-misconfigured": { "template": "sunday", "required_checks": ["atem_reachable"] },
+    "svc-synthetic-empty": { "template": "sunday", "required_checks": [] }
+  }
+}

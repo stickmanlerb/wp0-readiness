@@ -1,0 +1,49 @@
+{
+  "case_id": "c11_observer_unavailable",
+  "synthetic": true,
+  "description": "The observer could not perform the reachability observation (e.g. its own interface was down). Result is unavailable, not failed and not passed.",
+  "maps_to": [
+    "T05"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "unavailable",
+      "observed_at": "2099-01-04T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "not_ready",
+    "checks": {
+      "atem_reachable": {
+        "status": "unavailable",
+        "reason_codes_include": [
+          "observation_unavailable"
+        ]
+      },
+      "sunday_start_state_confirmed": {
+        "status": "passed",
+        "reason_codes_include": []
+      }
+    }
+  }
+}

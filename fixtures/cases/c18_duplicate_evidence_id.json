@@ -1,0 +1,77 @@
+{
+  "case_id": "c18_duplicate_evidence_id",
+  "synthetic": true,
+  "description": "An exact repeat of a record (ev-r1) collapses to one record. Two different records sharing an id (ev-m1) are both rejected: no copy is trusted over the other.",
+  "maps_to": [
+    "10.4 duplicates"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "negative",
+      "observed_at": "2099-01-04T09:10:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "not_ready",
+    "rejected_evidence_ids": [
+      "ev-m1",
+      "ev-m1"
+    ],
+    "checks": {
+      "atem_reachable": {
+        "status": "passed",
+        "reason_codes_include": [
+          "evidence_positive"
+        ]
+      },
+      "sunday_start_state_confirmed": {
+        "status": "not_checked",
+        "reason_codes_include": [
+          "no_matching_evidence"
+        ]
+      }
+    }
+  }
+}

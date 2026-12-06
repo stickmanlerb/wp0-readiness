@@ -1,0 +1,51 @@
+{
+  "case_id": "c04_wrong_device",
+  "synthetic": true,
+  "description": "Valid, current, positive evidence about switcher B cannot satisfy checks about switcher A.",
+  "maps_to": [
+    "T10"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-b",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-b",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "not_ready",
+    "checks": {
+      "atem_reachable": {
+        "status": "not_checked",
+        "reason_codes_include": [
+          "ignored_device_mismatch"
+        ]
+      },
+      "sunday_start_state_confirmed": {
+        "status": "not_checked",
+        "reason_codes_include": [
+          "ignored_device_mismatch"
+        ]
+      }
+    }
+  }
+}

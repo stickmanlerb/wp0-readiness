@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC fixture for WP-0. Invented format; not a Blackmagic export. -->
+<SyntheticSwitcherProfile format="wp0-synthetic-1" video_mode="1080p50">
+  <MixEffect index="0" program="SRC_BLACK" preview="SRC_PRESENTATION"

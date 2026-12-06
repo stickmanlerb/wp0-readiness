@@ -1,0 +1,54 @@
+{
+  "case_id": "c06_stale",
+  "synthetic": true,
+  "description": "Both positives have expired (reachability 301 s > 300 s; confirmation 3 h 1 s > 3 h). Two stale positives never make ready.",
+  "maps_to": [
+    "T03",
+    "T08"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:24:59Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T06:29:59Z"
+    }
+  ],
+  "expected": {
+    "overall": "not_ready",
+    "checks": {
+      "atem_reachable": {
+        "status": "stale",
+        "reason_codes_include": [
+          "evidence_stale",
+          "all_evidence_stale"
+        ]
+      },
+      "sunday_start_state_confirmed": {
+        "status": "stale",
+        "reason_codes_include": [
+          "evidence_stale",
+          "all_evidence_stale"
+        ]
+      }
+    }
+  }
+}

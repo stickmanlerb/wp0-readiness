@@ -1,0 +1,60 @@
+{
+  "case_id": "c12_observer_lost_after_positive",
+  "synthetic": true,
+  "description": "A positive observation is followed by an attempt the observer could not perform. The latest state is unknown, so the earlier positive does not keep it green.",
+  "maps_to": [
+    "T05"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:26:00Z"
+    },
+    {
+      "evidence_id": "ev-r2",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "unavailable",
+      "observed_at": "2099-01-04T09:29:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "not_ready",
+    "checks": {
+      "atem_reachable": {
+        "status": "unavailable",
+        "reason_codes_include": [
+          "observation_unavailable"
+        ]
+      },
+      "sunday_start_state_confirmed": {
+        "status": "passed",
+        "reason_codes_include": []
+      }
+    }
+  }
+}

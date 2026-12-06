@@ -1,0 +1,51 @@
+{
+  "case_id": "c08_separate_events",
+  "synthetic": true,
+  "description": "Recent, positive evidence recorded against last week's service does not satisfy this week's service.",
+  "maps_to": [
+    "T06"
+  ],
+  "service_id": "svc-synthetic-2099-01-11",
+  "now": "2099-01-11T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-11T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-11T09:20:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "not_ready",
+    "checks": {
+      "atem_reachable": {
+        "status": "not_checked",
+        "reason_codes_include": [
+          "ignored_service_mismatch"
+        ]
+      },
+      "sunday_start_state_confirmed": {
+        "status": "not_checked",
+        "reason_codes_include": [
+          "ignored_service_mismatch"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC fixture for WP-0. Well-formed, but fade_to_black and preview differ from the intended start. -->
+<SyntheticSwitcherProfile format="wp0-synthetic-1" video_mode="1080p50">
+  <MixEffect index="0" program="SRC_BLACK" preview="SRC_BLACK" upstream_keys_on="none" downstream_keys_on="none" fade_to_black="on" transition="mix"/>
+</SyntheticSwitcherProfile>

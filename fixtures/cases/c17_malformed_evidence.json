@@ -1,0 +1,87 @@
+{
+  "case_id": "c17_malformed_evidence",
+  "synthetic": true,
+  "description": "Records with a missing timestamp, unknown outcome, timezone-less timestamp or unknown observer are rejected and never pass.",
+  "maps_to": [
+    "unexpected input never green"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive"
+    },
+    {
+      "evidence_id": "ev-m2",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "ok",
+      "observed_at": "2099-01-04T09:00:00Z"
+    },
+    {
+      "evidence_id": "ev-m3",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00"
+    },
+    {
+      "evidence_id": "ev-m4",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-unknown-person",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "not_ready",
+    "rejected_evidence_ids": [
+      "ev-m1",
+      "ev-m2",
+      "ev-m3",
+      "ev-m4"
+    ],
+    "checks": {
+      "atem_reachable": {
+        "status": "passed",
+        "reason_codes_include": []
+      },
+      "sunday_start_state_confirmed": {
+        "status": "not_checked",
+        "reason_codes_include": [
+          "no_matching_evidence"
+        ]
+      }
+    }
+  }
+}

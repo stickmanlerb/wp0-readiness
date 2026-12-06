@@ -1,0 +1,19 @@
+{
+  "case_id": "c10_no_checks",
+  "synthetic": true,
+  "description": "A service with zero required checks has zero failures but is not ready.",
+  "maps_to": [
+    "T09"
+  ],
+  "service_id": "svc-synthetic-empty",
+  "now": "2099-01-04T09:30:00Z",
+  "evidence": [],
+  "expected": {
+    "overall": "config_incomplete",
+    "overall_reason_codes_include": [
+      "no_required_checks",
+      "missing_mandatory_check"
+    ],
+    "checks": {}
+  }
+}
