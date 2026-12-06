@@ -1,0 +1,69 @@
+{
+  "case_id": "c30_baseline_check_altered",
+  "synthetic": true,
+  "revision_added": "wp0-r2",
+  "description": "The start-state check is redefined to accept automatic reachability evidence. A baseline check's claim and evidence kind are fixed by the rule version (protects 'reachable is not confirmed').",
+  "maps_to": [
+    "requirement: reachable != confirmed",
+    "review B2"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "config_overrides": [
+    {
+      "path": [
+        "checks",
+        "sunday_start_state_confirmed",
+        "claim_id"
+      ],
+      "value": "device_reachable_from_observer"
+    },
+    {
+      "path": [
+        "checks",
+        "sunday_start_state_confirmed",
+        "evidence_kind"
+      ],
+      "value": "automatic"
+    },
+    {
+      "path": [
+        "checks",
+        "sunday_start_state_confirmed",
+        "observer_id"
+      ],
+      "value": "synthetic-observer-1"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:28:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "config_incomplete",
+    "overall_reason_codes_include": [
+      "baseline_check_altered"
+    ],
+    "checks": {
+      "atem_reachable": {
+        "status": "passed",
+        "reason_codes_include": []
+      },
+      "sunday_start_state_confirmed": {
+        "status": "not_evaluable",
+        "reason_codes_include": [
+          "definition_unusable"
+        ]
+      }
+    }
+  }
+}

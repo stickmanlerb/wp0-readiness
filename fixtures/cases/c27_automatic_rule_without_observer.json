@@ -1,0 +1,61 @@
+{
+  "case_id": "c27_automatic_rule_without_observer",
+  "synthetic": true,
+  "revision_added": "wp0-r2",
+  "description": "The reachability rule's observer is set to null and a different workstation reports success. The rule is invalid, so the service is not ready (review finding B3).",
+  "maps_to": [
+    "review B3"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "config_overrides": [
+    {
+      "path": [
+        "checks",
+        "atem_reachable",
+        "observer_id"
+      ],
+      "value": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-2",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "config_incomplete",
+    "overall_reason_codes_include": [
+      "invalid_check_definition"
+    ],
+    "checks": {
+      "atem_reachable": {
+        "status": "not_evaluable",
+        "reason_codes_include": []
+      },
+      "sunday_start_state_confirmed": {
+        "status": "passed",
+        "reason_codes_include": []
+      }
+    }
+  }
+}

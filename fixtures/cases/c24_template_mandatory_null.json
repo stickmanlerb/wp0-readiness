@@ -1,0 +1,62 @@
+{
+  "case_id": "c24_template_mandatory_null",
+  "synthetic": true,
+  "revision_added": "wp0-r2",
+  "description": "The Sunday template's mandatory_checks is null (review finding B2).",
+  "maps_to": [
+    "review B2"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "config_overrides": [
+    {
+      "path": [
+        "service_templates",
+        "sunday",
+        "mandatory_checks"
+      ],
+      "value": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-r1",
+      "claim_id": "device_reachable_from_observer",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-observer-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "automatic",
+      "method": "synthetic_reachability_probe",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:28:00Z"
+    },
+    {
+      "evidence_id": "ev-m1",
+      "claim_id": "sunday_start_state_confirmed",
+      "device_id": "synthetic-atem-a",
+      "observer_id": "synthetic-operator-1",
+      "service_id": "svc-synthetic-2099-01-04",
+      "evidence_kind": "manual",
+      "method": "operator_confirmation",
+      "outcome": "positive",
+      "observed_at": "2099-01-04T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "overall": "config_incomplete",
+    "overall_reason_codes_include": [
+      "invalid_template_mandatory_checks",
+      "baseline_check_missing"
+    ],
+    "checks": {
+      "atem_reachable": {
+        "status": "passed",
+        "reason_codes_include": []
+      },
+      "sunday_start_state_confirmed": {
+        "status": "passed",
+        "reason_codes_include": []
+      }
+    }
+  }
+}

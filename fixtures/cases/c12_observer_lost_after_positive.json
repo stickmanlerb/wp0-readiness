@@ -1,9 +1,10 @@
 {
   "case_id": "c12_observer_lost_after_positive",
   "synthetic": true,
-  "description": "A positive observation is followed by an attempt the observer could not perform. The latest state is unknown, so the earlier positive does not keep it green.",
+  "description": "A positive observation is followed by an attempt the observer could not perform. The latest state is unknown, so the earlier positive does not keep it green. The result reports the last positive observation as history, which does not count toward the status.",
   "maps_to": [
-    "T05"
+    "T05",
+    "review follow-up"
   ],
   "service_id": "svc-synthetic-2099-01-04",
   "now": "2099-01-04T09:30:00Z",
@@ -48,8 +49,10 @@
       "atem_reachable": {
         "status": "unavailable",
         "reason_codes_include": [
-          "observation_unavailable"
-        ]
+          "observation_unavailable",
+          "history_last_positive"
+        ],
+        "history_last_positive_evidence_id": "ev-r1"
       },
       "sunday_start_state_confirmed": {
         "status": "passed",

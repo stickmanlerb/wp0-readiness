@@ -1,0 +1,48 @@
+{
+  "case_id": "c19_null_check_definitions",
+  "synthetic": true,
+  "revision_added": "wp0-r2",
+  "description": "Both required check definitions are null and there is no evidence. Must not be ready (review finding B1).",
+  "maps_to": [
+    "review B1"
+  ],
+  "service_id": "svc-synthetic-2099-01-04",
+  "now": "2099-01-04T09:30:00Z",
+  "config_overrides": [
+    {
+      "path": [
+        "checks",
+        "atem_reachable"
+      ],
+      "value": null
+    },
+    {
+      "path": [
+        "checks",
+        "sunday_start_state_confirmed"
+      ],
+      "value": null
+    }
+  ],
+  "evidence": [],
+  "expected": {
+    "overall": "config_incomplete",
+    "overall_reason_codes_include": [
+      "invalid_check_definition"
+    ],
+    "checks": {
+      "atem_reachable": {
+        "status": "not_evaluable",
+        "reason_codes_include": [
+          "definition_unusable"
+        ]
+      },
+      "sunday_start_state_confirmed": {
+        "status": "not_evaluable",
+        "reason_codes_include": [
+          "definition_unusable"
+        ]
+      }
+    }
+  }
+}

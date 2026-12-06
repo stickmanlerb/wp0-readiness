@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "notice": "All identifiers are invented for WP-0. None refers to a real church device, person, address or export.",
-  "rule_version": "wp0-rules-1",
+  "rule_version": "wp0-rules-2",
   "devices": {
     "synthetic-atem-a": { "kind": "video_switcher", "label": "Synthetic switcher A (the check target)" },
     "synthetic-atem-b": { "kind": "video_switcher", "label": "Synthetic switcher B (a different device)" }

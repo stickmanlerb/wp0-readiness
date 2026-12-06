@@ -16,7 +16,16 @@ MAC = re.compile(rb"\b[0-9A-Fa-f]{2}(?:[:-][0-9A-Fa-f]{2}){5}\b")
 
 class Safeguards(unittest.TestCase):
     def test_no_network_or_process_imports(self):
-        for path in list((ROOT / "mediacheck_ref").glob("*.py")) + list((ROOT / "tests").glob("*.py")):
+        files = list((ROOT / "mediacheck_ref").glob("*.py")) + list((ROOT / "tests").glob("*.py"))
+        self._assert_imports(files, FORBIDDEN_MODULES)
+
+    def test_tools_have_no_network_imports(self):
+        """tools/ may start local Python subprocesses (mutation runner) but never touch the network."""
+        self._assert_imports(list((ROOT / "tools").glob("*.py")), FORBIDDEN_MODULES - {"subprocess"})
+
+    def _assert_imports(self, files, forbidden):
+        self.assertTrue(files)
+        for path in files:
             tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 names = []
@@ -26,7 +35,7 @@ class Safeguards(unittest.TestCase):
                     names = [node.module]
                 for name in names:
                     with self.subTest(file=path.name, module=name):
-                        self.assertNotIn(name.split(".")[0], FORBIDDEN_MODULES)
+                        self.assertNotIn(name.split(".")[0], forbidden)
 
     def test_fixtures_contain_no_addresses(self):
         for path in (ROOT / "fixtures").rglob("*"):
